@@ -71,6 +71,14 @@ $ob_callback = function( $contents ) {
 		$skip = true;
 	}
 
+	if ( isset( $_SERVER['HTTP_X_HTTP_METHOD_OVERRIDE'] ) ) {
+		$skip = true;
+	}
+
+	if ( ! empty( $_SERVER['CONTENT_LENGTH'] ) || isset( $_SERVER['HTTP_TRANSFER_ENCODING'] ) ) {
+		$skip = true;
+	}
+
 	if ( ! in_array( http_response_code(), [ 200, 301, 302, 404 ] ) ) {
 		$skip = true;
 	}

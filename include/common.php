@@ -143,6 +143,7 @@ function key() {
 	$cache_key = [
 		'https' => is_ssl(),
 		'method' => strtoupper( $_SERVER['REQUEST_METHOD'] ) ?? '',
+		'origin' => $_SERVER['HTTP_ORIGIN'] ?? '',
 		'host' => strtolower( $_SERVER['HTTP_HOST'] ?? '' ),
 		'path' => $path,
 		'query_vars' => $query_vars,
