@@ -3,9 +3,9 @@ Contributors: kovshenin
 Donate link: https://github.com/kovshenin/surge
 Tags: cache, performance, caching
 Requires at least: 5.7
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 7.3
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.en.html
 
@@ -65,6 +65,13 @@ It seems like your hosting provider disabled the fpassthru() function, likely by
 If you like Surge, consider giving us a [star on GitHub](https://github.com/kovshenin/surge) and a review on WordPress.org.
 
 == Changelog ==
+
+= 1.2.2 =
+* Fixed cache poisoning via parse_url and fragments
+* Fixed cache poisoning via X-HTTP-Method-Override and other headers
+* Fixed private response caching via Cache-Control
+* Fixed cache poisoning via invalid utf8
+* Fixed caching behavior during fatal errors
 
 = 1.2.1 =
 * Bug fix in SURGE_ config constants
