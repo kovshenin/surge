@@ -97,9 +97,9 @@ function key() {
 	}
 
 	// Break the URL down.
-	$parsed = parse_url( 'http://example.org' . $_SERVER['REQUEST_URI'] );
-	$path = $parsed['path'];
-	$query = $parsed['query'] ?? '';
+	$parts = explode( '?', $_SERVER['REQUEST_URI'], 2 );
+	$path = $parts[0];
+	$query = $parts[1] ?? '';
 	$query_vars = [];
 
 	// Simplified parse_str without urldecoding
