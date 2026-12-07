@@ -105,7 +105,7 @@ $ob_callback = function( $contents ) {
 	];
 
 	$meta_json = json_encode( $meta );
-	$cache_key = md5( json_encode( $key ) );
+	$cache_key = md5( serialize( $key ) );
 	$level = substr( $cache_key, -2 );
 
 	if ( ! wp_mkdir_p( CACHE_DIR . "/{$level}/" ) ) {

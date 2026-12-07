@@ -18,7 +18,7 @@ include_once( __DIR__ . '/common.php' );
 
 header( 'X-Cache: miss' );
 status( 'miss' );
-$cache_key = md5( json_encode( key() ) );
+$cache_key = md5( serialize( key() ) );
 $level = substr( $cache_key, -2 );
 
 $filename = CACHE_DIR . "/{$level}/{$cache_key}.php";
