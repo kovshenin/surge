@@ -14,6 +14,10 @@ if ( defined( 'DOING_CRON' ) && DOING_CRON ) {
 	return;
 }
 
+if ( is_admin() ) {
+      return;
+}
+
 include_once( __DIR__ . '/common.php' );
 
 /**
