@@ -17,6 +17,41 @@ if ( defined( 'DOING_CRON' ) && DOING_CRON ) {
 include_once( __DIR__ . '/common.php' );
 
 /**
+ * Whether a fatal error occurred during this request.
+ *
+ * The result is sticky: once a fatal error has been seen, later errors
+ * (which replace the one returned by error_get_last) do not reset it.
+ *
+ * @return bool True if a fatal error occurred.
+ */
+function fatal() {
+	static $fatal = false;
+
+	if ( $fatal ) {
+		return true;
+	}
+
+	$error = error_get_last();
+	$types = [
+		E_ERROR,
+		E_PARSE,
+		E_CORE_ERROR,
+		E_COMPILE_ERROR,
+		E_USER_ERROR,
+		E_RECOVERABLE_ERROR,
+	];
+
+	if ( isset( $error['type'] ) && in_array( $error['type'], $types, true ) ) {
+		$fatal = true;
+	}
+
+	return $fatal;
+}
+
+// Record a fatal error before other shutdown functions can overwrite it.
+register_shutdown_function( __NAMESPACE__ . '\fatal' );
+
+/**
  * The main output buffer callback.
  *
  * @param string $contents The buffer contents.
@@ -84,6 +119,10 @@ $ob_callback = function( $contents ) {
 	}
 
 	if ( defined( 'DONOTCACHEPAGE' ) && DONOTCACHEPAGE ) {
+		$skip = true;
+	}
+
+	if ( fatal() ) {
 		$skip = true;
 	}
 
