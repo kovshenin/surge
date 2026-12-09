@@ -142,7 +142,7 @@ function key() {
 
 	$cache_key = [
 		'https' => is_ssl(),
-		'method' => strtoupper( $_SERVER['REQUEST_METHOD'] ) ?? '',
+		'method' => strtoupper( $_SERVER['REQUEST_METHOD'] ?? '' ),
 		'origin' => $_SERVER['HTTP_ORIGIN'] ?? '',
 		'host' => strtolower( $_SERVER['HTTP_HOST'] ?? '' ),
 		'path' => $path,
@@ -218,12 +218,12 @@ function read_metadata( $f ) {
 	// Read the metadata length.
 	$bytes = fread( $f, 4 );
 	if ( ! $bytes ) {
-		return;
+		return null;
 	}
 
 	$data = unpack( 'Llength', $bytes );
 	if ( empty( $data['length'] ) ) {
-		return;
+		return null;
 	}
 
 	$bytes = fread( $f, $data['length'] );
@@ -238,7 +238,7 @@ function read_metadata( $f ) {
  * the cache key to reflect that. Also touches certain super-globals, such
  * as $_COOKIE to make sure the request is truly anonymous.
  *
- * @param string $cache_key The cache key, passed by reference
+ * @param array $cache_key The cache key, passed by reference
  *
  * @return bool True if the request was anonymized.
  */
